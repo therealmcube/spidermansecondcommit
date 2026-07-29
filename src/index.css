@@ -1,0 +1,206 @@
+/* ==========================================================================
+   SPIDER-MAN: BRAND NEW DAY - DESIGN SYSTEM & GLOBAL STYLES
+   ========================================================================== */
+
+:root {
+  --marvel-red: #E50914;
+  --marvel-red-glow: rgba(229, 9, 20, 0.4);
+  --spider-blue: #0A84FF;
+  --spider-blue-glow: rgba(10, 132, 255, 0.35);
+  --cyber-cyan: #00F2FE;
+  --spider-gold: #FFD700;
+  
+  --bg-dark: #070913;
+  --bg-card: rgba(15, 23, 42, 0.7);
+  --bg-card-hover: rgba(26, 36, 62, 0.85);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-neon: rgba(229, 9, 20, 0.5);
+
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  line-height: 1.6;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(229, 9, 20, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(10, 132, 255, 0.08) 0%, transparent 40%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05070d;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--marvel-red);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1e27;
+}
+
+/* Spider Grid Lines Background Overlay */
+.spider-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Typography Utilities */
+.font-bebas {
+  font-family: var(--font-bebas);
+  letter-spacing: 1px;
+}
+
+.font-outfit {
+  font-family: var(--font-outfit);
+}
+
+.glow-text-red {
+  text-shadow: 0 0 20px rgba(229, 9, 20, 0.7), 0 0 40px rgba(229, 9, 20, 0.3);
+}
+
+.glow-text-blue {
+  text-shadow: 0 0 20px rgba(0, 242, 254, 0.7), 0 0 40px rgba(10, 132, 255, 0.3);
+}
+
+.gradient-text-marvel {
+  background: linear-gradient(135deg, #FFFFFF 20%, #E50914 70%, #FF525B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #FFF 0%, #FFD700 60%, #FFA500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(229, 9, 20, 0.4);
+  box-shadow: 0 12px 40px 0 rgba(229, 9, 20, 0.2);
+  transform: translateY(-4px);
+}
+
+/* Marvel Glow Buttons */
+.btn-marvel-primary {
+  background: linear-gradient(135deg, #E50914 0%, #B30710 100%);
+  color: #FFF;
+  font-family: var(--font-outfit);
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 0 20px var(--marvel-red-glow);
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-marvel-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 35px rgba(229, 9, 20, 0.7);
+  background: linear-gradient(135deg, #FF1E27 0%, #D10812 100%);
+}
+
+.btn-marvel-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font-family: var(--font-outfit);
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+}
+
+.btn-marvel-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--cyber-cyan);
+  color: var(--cyber-cyan);
+  box-shadow: 0 0 20px var(--spider-blue-glow);
+  transform: scale(1.04);
+}
+
+/* Spider Eye Pulse Animation */
+@keyframes eyePulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); filter: drop-shadow(0 0 10px #E50914); }
+}
+
+.animate-eye-pulse {
+  animation: eyePulse 3s infinite ease-in-out;
+}
+
+/* Floating Web Effect */
+@keyframes floatUp {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: floatUp 4s infinite ease-in-out;
+}
+
+/* Radar Stat Bar */
+.stat-bar-fill {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #E50914, #00F2FE);
+  transition: width 1s ease-in-out;
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
+}
+
+/* Target Practice Canvas Cursor */
+.game-target-cursor {
+  cursor: crosshair;
+}
