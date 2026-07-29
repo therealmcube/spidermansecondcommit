@@ -117,15 +117,15 @@ export default function SuitLab({ soundEnabled }) {
             <Cpu size={14} /> Spider Tech Laboratory
           </div>
           <h2
-            className="font-bebas"
-            style={{
-              fontSize: 'clamp(32px, 5vw, 56px)',
-              lineHeight: 1,
-              color: '#FFF',
-            }}
-          >
-            SUIT & <span className="gradient-text-marvel">GEAR DOSSIER</span>
-          </h2>
+  className="font-bebas"
+  style={{
+    fontSize: 'clamp(32px, 5vw, 56px)',
+    lineHeight: 1,
+    color: '#FFF',
+  }}
+>
+  SUIT & <span className="gradient-text-marvel">GEAR</span>
+</h2>
         </div>
 
         {/* Main Suit Interface */}

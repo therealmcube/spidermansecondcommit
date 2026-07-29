@@ -6,6 +6,10 @@ import michaelMando from "../assets/cast/Michael Mando.jpg";
 import markRuffalo from "../assets/cast/Mark Ruffalo.jpg";
 import sadieSink from "../assets/cast/Sadie Sink.jpg";
 import tramellTillman from "../assets/cast/Tramell Tillman.jpg";
+import destinCretton from "../assets/crew/DestinDanielCretton.jpg";
+import michaelGiacchino from "../assets/crew/MichaelGiacchino.jpg";
+import feigePascal from "../assets/crew/KevinFeigeAmyPascal.jpg";
+import chriserik from "../assets/crew/ErikSommersChrisMckenna.webp";
 import React, { useState } from 'react';
 import { Users, Shield, ExternalLink, Award, Film, X, Sparkles } from 'lucide-react';
 import { playUIClickSound } from '../soundFx';
@@ -109,21 +113,25 @@ export default function CastSection({ soundEnabled }) {
       name: 'Destin Daniel Cretton',
       role: 'Director',
       work: 'Shang-Chi and the Legend of the Ten Rings',
+      image: destinCretton,
     },
     {
       name: 'Michael Giacchino',
       role: 'Music Composer',
       work: 'Spider-Man Trilogy, The Batman, Up',
+      image: michaelGiacchino,
     },
     {
       name: 'Chris McKenna & Erik Sommers',
       role: 'Screenplay Writers',
       work: 'Spider-Man: No Way Home, Far From Home',
+      image: chriserik, 
     },
     {
       name: 'Kevin Feige & Amy Pascal',
       role: 'Producers',
       work: 'Marvel Studios & Sony Pictures',
+      image: feigePascal,
     },
   ];
 
@@ -194,15 +202,15 @@ export default function CastSection({ soundEnabled }) {
             <Users size={14} /> Official Wikipedia Character & Crew Roster
           </div>
           <h2
-            className="font-bebas"
-            style={{
-              fontSize: 'clamp(32px, 5vw, 56px)',
-              lineHeight: 1,
-              color: '#FFF',
-            }}
-          >
-            MAIN CHARACTERS & <span className="gradient-text-marvel">CREW DOSSIER</span>
-          </h2>
+  className="font-bebas"
+  style={{
+    fontSize: 'clamp(32px, 5vw, 56px)',
+    lineHeight: 1,
+    color: '#FFF',
+  }}
+>
+  MAIN CHARACTERS & <span className="gradient-text-marvel">CREW</span>
+</h2>
         </div>
 
         {/* Cast Grid (Text Only Content) */}
@@ -233,6 +241,18 @@ export default function CastSection({ soundEnabled }) {
                 backdropFilter: 'blur(16px)',
               }}
             >
+              <img 
+  src={member.image} 
+  alt={member.name} 
+  style={{ 
+    width: '256px', 
+    height: (member.id === 'michael-mando' || member.id === 'tramell-tillman') ? '256px' : '256px',
+    objectFit: 'cover',
+    borderRadius: '8px',
+    alignSelf: 'center'
+  }}
+/>
+
               <div>
                 {/* Status Badge */}
                 <div
@@ -343,6 +363,21 @@ export default function CastSection({ soundEnabled }) {
                   border: '1px solid rgba(255,255,255,0.08)',
                 }}
               >
+                {/* Crew Member Image (Only renders if an image is provided) */}
+                {crew.image && (
+                  <img 
+                    src={crew.image} 
+                    alt={crew.name} 
+                    style={{
+                      width: '100%',
+                      height: '180px',
+                      objectFit: 'cover',
+                      borderRadius: '8px',
+                      marginBottom: '12px'
+                    }}
+                  />
+                )}
+
                 <div
                   style={{
                     fontSize: '10px',
